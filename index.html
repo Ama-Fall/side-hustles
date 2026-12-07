@@ -590,6 +590,39 @@
             <li>The standard events are: ViewContent (viewing a product page), AddToCart, InitiateCheckout (starting checkout, which is what a Buy Now button leads into; Buy Now itself is a button, not an event name), Purchase, Lead (a form submission), and CompleteRegistration (finishing a sign up).</li>
             <li>A small store that can't reach 50 purchases a week should optimize for AddToCart or InitiateCheckout first, then move down to Purchase once real volume exists.</li>
           </ul>
+
+          <h3 style="margin:1.5rem 0 .75rem;font-size:1.125rem;font-weight:800">The Conversions API — the Pixel's server side partner</h3>
+          <p class="small dim">The Conversions API (Application Programming Interface) is the server side partner to the Meta Pixel. The Pixel reports events from the visitor's browser, and the Conversions API reports the same events from the business's own server. You'll want to run both together with a shared event identification (ID) so Meta can deduplicate and count each conversion once.</p>
+          <p class="small dim" style="margin-top:.5rem">The Pixel keeps getting weaker. Apple's App Tracking Transparency (ATT) lets iPhone users opt out of tracking and most do, ad blockers kill the Pixel on some visits, and browsers expire cookies faster than they used to. Every blocked event is a conversion Meta never sees, which means incomplete reporting and worse automatic bidding. The server route bypasses the browser entirely, so none of those three problems apply.</p>
+          <p class="small" style="margin-top:.75rem;font-weight:700">What it's used for</p>
+          <ul class="small dim" style="margin:.5rem 0 0;padding-left:1.1rem;display:grid;gap:.4rem">
+            <li><strong style="color:var(--text)">Recovering conversions the Pixel missed</strong> because of ad blockers or tracking opt outs.</li>
+            <li><strong style="color:var(--text)">Better matching:</strong> the server can send stronger identity signals with each event, like a hashed email address or phone number from the order. That raises Event Match Quality, so Meta ties more conversions to the ads that actually caused them, and bidding decisions get better.</li>
+            <li><strong style="color:var(--text)">Real values:</strong> the server knows the actual order total and whether an order was refunded. Feeding real revenue values is what makes Return on Ad Spend (ROAS) bidding work properly.</li>
+            <li><strong style="color:var(--text)">Offline conversions, the big one for local businesses:</strong> in store purchases, phone call bookings, and signed contracts can be reported back and credited to the ads, even when the sale happens a week after the click and never touches the website.</li>
+            <li><strong style="color:var(--text)">Lead quality:</strong> a Customer Relationship Management (CRM) system can send back stages like "lead booked an appointment" or "lead became a paying client", so Meta learns to find customers instead of people who just fill out forms.</li>
+            <li><strong style="color:var(--text)">Later events:</strong> subscription renewals, repeat purchases, and upsells that happen long after the visit, when the browser is long gone but the server still knows.</li>
+          </ul>
+          <p class="small dim" style="margin-top:.75rem">The catches: it's harder to set up than the Pixel. Deduplication matters: if the Pixel and the Conversions API both report the same purchase without a shared event ID, Meta counts it twice and the numbers lie.</p>
+          <p class="small" style="margin-top:.75rem;font-weight:700">How to get the Meta Pixel and the Conversions API</p>
+          <p class="small dim" style="margin-top:.5rem">Everything lives in Meta Events Manager inside a Meta Business account at business.facebook.com. In Events Manager choose Connect Data Sources, then Web, name the dataset, enter the website address, and Meta gives you a Pixel ID and a base code.</p>
+          <p class="small dim" style="margin-top:.5rem">The client creates and owns the Business account, Pixel, and dataset, and grants the freelancer partner or employee access in Business Settings. A freelancer never owns a client's data.</p>
+          <p class="small" style="margin-top:.5rem;font-weight:700">Pixel install routes</p>
+          <ul class="small dim" style="margin:.5rem 0 0;padding-left:1.1rem;display:grid;gap:.4rem">
+            <li>Partner integration: Shopify, WordPress, WooCommerce, Wix, Squarespace</li>
+            <li>Google Tag Manager</li>
+            <li>Manual install: base code in the header of every page, plus event code for AddToCart, Purchase, Lead, and the other standard events</li>
+          </ul>
+          <p class="small dim" style="margin-top:.5rem">Check it with the Meta Pixel Helper Chrome extension and the Test Events tool in Events Manager.</p>
+          <p class="small" style="margin-top:.5rem;font-weight:700">Conversions API routes</p>
+          <ul class="small dim" style="margin:.5rem 0 0;padding-left:1.1rem;display:grid;gap:.4rem">
+            <li>Partner integration toggle: Shopify and WooCommerce, inside the Facebook channel app</li>
+            <li>Conversions API Gateway</li>
+            <li>Server side tagging: a third party service or a Google Tag Manager server container</li>
+            <li>Direct developer integration: the server sends events to Meta's endpoint with an access token generated in Events Manager</li>
+          </ul>
+          <p class="small dim" style="margin-top:.5rem"><strong style="color:var(--text)">Setup order:</strong> Pixel first, confirm events in Test Events, then the Conversions API, confirm the same events arrive as server events and deduplication works before trusting the numbers.</p>
+          <p class="small dim" style="margin-top:.5rem"><strong style="color:var(--text)">Practice:</strong> Amadou can practice free on his own static sites by pasting the Pixel base code into the page header and learning Events Manager on his own data first.</p>
           <p class="keyidea" style="border-color:var(--path-d);background-color:var(--path-d-soft)"><span class="black" style="color:var(--path-d)">Remember: </span>Step one with any client is checking that their Pixel is installed and firing the right events, before touching budgets or bidding.</p>
         </section>
 
