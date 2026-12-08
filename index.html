@@ -124,6 +124,9 @@
       }
       .chip[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
       .picker-result { margin-top: 1rem; border-radius: var(--radius); background: var(--panel); padding: 1rem; }
+      .picker-kicker { font-size: .75rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--dim); margin-bottom: .25rem; }
+      .picker-result-secondary { margin-top: .75rem; background: var(--bg); border: 1px solid var(--border); opacity: .96; }
+      .picker-result-secondary .btn-go { opacity: .92; }
       .btn-go {
         margin-top: .75rem; border: none; border-radius: var(--radius); background: var(--accent); color: var(--accent-ink);
         padding: .6rem 1rem; font-size: .875rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase;
@@ -225,9 +228,16 @@
           </fieldset>
         </div>
         <div class="picker-result">
+          <p class="picker-kicker">Highly suggested for you</p>
           <p id="pick-headline" style="font-size:1.125rem;font-weight:800"></p>
           <p id="pick-reason" class="small dim" style="margin-top:.25rem"></p>
           <button type="button" class="btn-go" id="pick-go"></button>
+        </div>
+        <div class="picker-result picker-result-secondary" id="pick-runner" hidden>
+          <p class="picker-kicker">Second highly suggested path</p>
+          <p style="font-size:1.05rem;font-weight:800">Path E · Halal Dropshipping</p>
+          <p id="pick-runner-reason" class="small dim" style="margin-top:.25rem"></p>
+          <button type="button" class="btn-go" id="pick-runner-go">Take me to Path E · Halal Dropshipping</button>
         </div>
       </section>
 
@@ -426,12 +436,6 @@
           <div class="section-title"><h2>The four digital routes</h2>
           <p>Four ways to make money with no inventory. They stack: freelance income funds product experiments, products and content compound.</p></div>
           <div class="grid md2" id="digital-routes"></div>
-        </section>
-        <section aria-label="TikTok tips digital">
-          <div class="card" style="border-color:var(--path-b)">
-            <p class="kicker" style="color:var(--path-b)">TikTok tip · Dec 2026</p>
-            <p><strong>Day 7 of 24 Days to Your Digital Invitation Business</strong> — create your first digital birthday invitation in Canva, no expensive software or professional design skills needed, just Canva and creativity. Source: <a href="https://www.tiktok.com/@plrdigitalplanner/video/7716546536028589334" target="_blank" rel="noreferrer">@plrdigitalplanner, Dec 7, 2026</a></p>
-          </div>
         </section>
 
         <section aria-label="Digital platform fees">
@@ -877,6 +881,18 @@
       el("pick-headline").textContent = pickResult.headline;
       el("pick-reason").textContent = pickResult.reason;
       el("pick-go").textContent = "Take me to " + PATH_NAME[pickResult.path];
+      var isCreativePrimary = pickResult.path === "ugc" || pickResult.path === "ads";
+      var hasCash = (cash || 0) >= 10000;
+      var showRunner = isCreativePrimary || hasCash;
+      var runnerEl = el("pick-runner");
+      if (showRunner) {
+        runnerEl.hidden = false;
+        el("pick-runner-reason").textContent = isCreativePrimary
+          ? "Your filming and ad skills are the engine a halal dropshipping store runs on: the supplier ships, and your creative is what brings the customers."
+          : "Your starting cash covers sample orders and a store subscription, so a halal dropshipping store can get set up while your main path gets going.";
+      } else {
+        runnerEl.hidden = true;
+      }
     }
     el("pick-cash").addEventListener("input", updatePicker);
     el("pick-hours").addEventListener("input", updatePicker);
@@ -888,6 +904,7 @@
       });
     });
     el("pick-go").addEventListener("click", function () { if (pickResult) setPath(pickResult.path, true); });
+    el("pick-runner-go").addEventListener("click", function () { setPath("drop", true); });
     updatePicker();
 
     /* ---------- Comparison ---------- */
